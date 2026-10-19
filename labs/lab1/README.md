@@ -10,8 +10,8 @@
 
 | | Название | Ссылка |
 |---|---|---|
-| Датасет | `<название датасета>` | https://huggingface.co/datasets/... |
-| Модель векторизации | `<название модели>` | https://huggingface.co/... |
+| Датасет | `fancyzhx/ag_news` | https://huggingface.co/datasets/fancyzhx/ag_news |
+| Модель векторизации | `sentence-transformers/all-MiniLM-L6-v2` | https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 |
 
 ## План работы
 
@@ -51,20 +51,15 @@ uv sync --package lab1_vectorization_classification
 
 ## Запуск
 
+Модуль `src/` (`data.py`, `pooling.py`, `metrics.py`) используется из блокнота `lab1.ipynb`:
+
 ```bash
-# обучение с mean pooling
-uv run python -m src.train --pooling mean --output results/metrics_mean_pooling.json
-
-# обучение с cls pooling
-uv run python -m src.train --pooling cls --output results/metrics_cls_pooling.json
-
-# сравнение
-uv run python -m src.evaluate --compare results/metrics_mean_pooling.json results/metrics_cls_pooling.json
+uv run jupyter nbconvert --to notebook --execute --inplace lab1.ipynb
 ```
 
 ## Метрики
 
-Используются усреднённые по классам (macro/weighted — зафиксировать явно) метрики:
+Используются усреднённые по классам (macro) метрики:
 
 - **F1-Score**
 - **Precision**
@@ -72,15 +67,17 @@ uv run python -m src.evaluate --compare results/metrics_mean_pooling.json result
 
 ## Результаты
 
+Test, 3000 текстов, macro, в скобках 95% bootstrap CI; подробности и CV в блокноте.
+
 | Стратегия пулинга | F1-Score | Precision | Recall |
 |---|---|---|---|
-| mean_pooling | | | |
-| cls_pooling | | | |
+| baseline (most frequent) | 0.1000 | 0.0625 | 0.2500 |
+| mean_pooling | 0.8687 [0.8570, 0.8809] | 0.8687 | 0.8690 |
+| cls_pooling | 0.8560 [0.8442, 0.8676] | 0.8561 | 0.8560 |
 
 ## Выводы
 
-_Заполнить после эксперимента: какая стратегия пулинга показала себя лучше и почему
-(с учётом архитектуры выбранной модели, длины текстов в датасете и т.д.)._
+см. раздел «Выводы» в `lab1.ipynb`.
 
 ## Воспроизводимость
 

@@ -1,9 +1,7 @@
 data/*
-*.wav
 *.npy
 *.pth
-*.TextGrid
-catboost_info/
+results/
 
 # окружение
 .venv/
@@ -12,7 +10,5 @@ __pycache__/
 .pytest_cache/
 .env
 
-# редакторы
-.idea/
 .vscode/
-.DS_Store
+theory/
