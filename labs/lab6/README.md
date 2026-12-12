@@ -1,19 +1,86 @@
-# Laboratory work 6: minimal agent for your own task
+# Лабораторная работа 6: минимальный агент для своей задачи
 
-Goal: build a minimal LLM agent for a small applied task of your choice. Call the model API directly. Write the agent loop yourself. Do not use agent frameworks.
+Цель: собрать минимального LLM-агента для небольшой прикладной задачи. Вызывай модель напрямую через API. Напиши цикл агента сам. Готовые агентные фреймворки не используй.
 
-## Required properties
+## Обязательные свойства
 
-- at least two tools of your own;
-- a message history and an iteration limit;
-- a task that needs several tool calls in sequence;
-- one error or boundary scenario.
+- не менее двух собственных инструментов;
+- история сообщений и лимит итераций;
+- задача с последовательным использованием инструментов;
+- один ошибочный или пограничный сценарий.
 
-## Deliverable
+## Что сдать
 
-- a Jupyter Notebook without API keys;
-- examples of the agent work;
-- a short conclusion about the capabilities and the limits of the agent.
+- Jupyter Notebook без API-ключей;
+- примеры работы агента;
+- краткий вывод о возможностях и ограничениях.
 
-The scenario shows the full loop: the model calls a tool, reads the result, then decides the next step.
-The error case shows how the agent stops or recovers when a tool fails or returns bad data.
+Сценарий показывает полный цикл: модель вызывает инструмент, читает результат и решает, что делать дальше.
+Ошибочный сценарий показывает, как агент останавливается или восстанавливается, когда инструмент падает или возвращает плохие данные.
+
+## Решение
+
+Условия:
+- корпус: 19 markdown-файлов из `D:\documents\work\эдвайзинг\advising`;
+- модель: бесплатная модель OpenRouter с поддержкой `tools`, id выбирается при запуске;
+- инструменты: `search_docs`, `read_doc`, `list_docs`, `get_contacts`;
+- лимит шагов: `MAX_STEPS = 8`;
+- история сообщений и трасса хранятся в памяти агента.
+
+### Запуск
+
+1. Перейди в каталог лабораторной и установи зависимости.
+
+```bash
+cd labs/lab6
+uv sync
+```
+
+2. Положи ключ OpenRouter в `openrouter.env` рядом с ноутбуком.
+
+```text
+OPENROUTER_API_KEY=sk-or-v1-...
+```
+
+3. Запусти ноутбук.
+
+```bash
+uv run jupyter nbconvert --to notebook --execute --inplace lab6.ipynb
+```
+
+`openrouter.env` в git не попадает. Ноутбук не печатает ключ и не пишет его в трассы.
+
+Если сеть блокирует OpenRouter, ноутбук сам включает локальный SOCKS-прокси `socks5://127.0.0.1:10808`. Другой прокси задай через `HTTPS_PROXY`.
+
+Путь к корпусу по умолчанию записан в `src/config.py`. Переопредели его через `LAB6_CORPUS`.
+
+### Файлы
+
+| файл | назначение |
+|---|---|
+| `lab6.ipynb` | сценарии, трассы, проверочный набор |
+| `src/corpus.py` | чанкинг, BM25, защищённое чтение файлов |
+| `src/tools.py` | схемы JSON, реестр инструментов, ошибки |
+| `src/agent.py` | цикл агента, выбор модели, лимит шагов |
+| `src/eval.py` | семь проверочных вопросов |
+| `examples/*.json` | сохранённые трассы и результаты проверок |
+| `report.md` | таблицы и выводы |
+
+### Результаты
+
+| прогон | шагов | инструменты | токены | статус |
+|---|---|---|---|---|
+| контакт по стипендии | 3 | `search_docs`, `read_doc`, `get_contacts` | 5578 | completed |
+| заселение в общежитие | 3 | `search_docs`, `read_doc` | 7875 | completed |
+| вопрос вне базы | 4 | `search_docs` | 7295 | completed |
+| сбой поиска | 4 | `search_docs`, `read_doc` | 7368 | completed |
+| путь вне корпуса | 2 | `read_doc` | 3122 | completed |
+
+Проверочный набор: 7 из 7 вопросов прошли. Таблица в `report.md`.
+
+### Ограничения
+
+- BM25 работает без полноценной морфологии: часть словоформ не совпадает.
+- Бесплатная модель нестабильна: id и качество ответов меняются между запусками.
+- Проверки качества эвристические: статус, ссылка, ключевые слова.
+- Корпус небольшой, поэтому поиск по ключевым словам даёт хорошую точность.
