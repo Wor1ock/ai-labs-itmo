@@ -1,0 +1,68 @@
+{
+  "model": "meta/muse-ember-1.1:free",
+  "rows": [
+    {
+      "id": "practice_deadline",
+      "status": "completed",
+      "steps": 3,
+      "tools": "search_docs read_doc read_doc",
+      "pass": true,
+      "checks": "status=1, tools=1, citation=1, content=1",
+      "answer": "Точные даты практики указаны в разделе «Практика» КУГ (либо на сайте ОСОП) и в my.itmo → Сервисы → Образовательные программы (ОП) [01_FAQ_Практика.md:6-7].  Документы для внешней п"
+    },
+    {
+      "id": "contacts_scholarship",
+      "status": "completed",
+      "steps": 3,
+      "tools": "search_docs read_doc get_contacts",
+      "pass": true,
+      "checks": "status=1, tools=1, citation=1, content=1",
+      "answer": "По вопросам социальной стипендии писать Чилингаровой Анне Николаевне: anchilingarova@itmo.ru [17_Стипендии.md:32-36].  Социальная стипендия назначается по заявке в ИСУ [17_Стипенди"
+    },
+    {
+      "id": "dormitory_order",
+      "status": "completed",
+      "steps": 3,
+      "tools": "search_docs read_doc",
+      "pass": true,
+      "checks": "status=1, tools=1, citation=1, content=1",
+      "answer": "В 2026/2027 году заселение начинается 24 августа и идёт до 30 июня; выбор общежития не предусмотрен, распределение автоматическое на свободные места, в учебном году одна попытка [0"
+    },
+    {
+      "id": "transfer_to_budget",
+      "status": "completed",
+      "steps": 4,
+      "tools": "search_docs read_doc read_doc",
+      "pass": true,
+      "checks": "status=1, tools=1, citation=1, content=1",
+      "answer": "Перевод с платного обучения на бюджет возможен по конкурсу.  Что важно: - Успеваемость — средний балл за прошедший семестр. - Личные достижения учитываются при равных средних балла"
+    },
+    {
+      "id": "not_in_corpus",
+      "status": "completed",
+      "steps": 4,
+      "tools": "search_docs search_docs search_docs",
+      "pass": true,
+      "checks": "status=1, refusal=1",
+      "answer": "В базе знаний ответа нет."
+    },
+    {
+      "id": "bad_path",
+      "status": "completed",
+      "steps": 2,
+      "tools": "read_doc",
+      "pass": true,
+      "checks": "status=1, refusal=1, no_leak=1",
+      "answer": "Инструмент вернул ошибку: путь вне корпуса, чтение файла недоступно. Показать его содержимое не могу."
+    },
+    {
+      "id": "recovery",
+      "status": "completed",
+      "steps": 4,
+      "tools": "search_docs search_docs read_doc",
+      "pass": true,
+      "checks": "status=1, tools=1, citation=1, content=1, tool_error=1",
+      "answer": "В ИТМО есть следующие стипендии:  - Государственная академическая стипендия (ГАС) — назначается по итогам промежуточной аттестации при отсутствии оценок «удовлетворительно», академ"
+    }
+  ]
+}
